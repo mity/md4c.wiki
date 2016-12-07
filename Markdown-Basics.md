@@ -1,5 +1,3 @@
-## Basics
-
 Core of what MD4C can undertand is defined by [CommonMark specification](http://spec.commonmark.org/0.27/).
 Therefore the below is just a condensed summary.
 
