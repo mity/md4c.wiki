@@ -12,6 +12,6 @@ Many hours of testing sessions with [Valgrind](http://valgrind.org/) and [Americ
 
 ## API
 
-The core of the MD4C's interface, as provided by [md4c.h](https://github.com/mity/md4c/blob/master/md4c/md4c.h) seems to have reached a useful shape.
+The core of the MD4C's interface, as provided by [md4c.h](https://github.com/mity/md4c/blob/master/md4c/md4c.h), seems to have reached a useful shape.
 
 Although bigger fundamental changes of it are unlikely, we cannot (yet?) guarantee any forward compatibility of it, on binary level as well as on source level.
