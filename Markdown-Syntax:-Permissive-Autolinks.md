@@ -1,4 +1,4 @@
-## Permissive Email Autolinks
+## E-mail Addresses
 (Requires flag `MD_FLAG_PERMISSIVEEMAILAUTOLINKS`.)
 
 This is standard CommonMark e-mail autolink:
@@ -13,7 +13,7 @@ With the permissive autolinks enabled, this is sufficient:
 john.doe@gmail.com
 ```
 
-## Permissive URL Autolinks
+## Web Addresses
 (Requires flag `MD_FLAG_PERMISSIVEURLAUTOLINKS`.)
 
 This is standard CommonMark URL autolink:
@@ -27,3 +27,5 @@ With the permissive autolinks enabled, this is sufficient:
 ```
 https://github.com/mity/md4c
 ```
+
+However note only certain commonly used schems like `http:`, `https:`, `mailto:` and few others can be used with the permissive autolinks.
