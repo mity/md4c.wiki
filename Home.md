@@ -4,7 +4,8 @@ This wiki serves as a main place for MD4C documentation.
 
 * [[MD4C Status]]
 * Markdown Syntax
-  * [[Basics|Markdown Syntax Basics]]
+  * [[Basics|Markdown Syntax: Basics]]
+  * [[Permissive Autolinks|Markdown Syntax: Permissive Autolinks]]
 * [[Implementing Custom Renderer]]
 * [[Building MD4C]]
 * [[Links]]
