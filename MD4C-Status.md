@@ -1,0 +1,17 @@
+(Last update: 2016-12-07)
+
+## Compliance
+
+As of [CommonMark specification 0.27](http://spec.commonmark.org/0.27/):
+ * 616 tests pass
+ * 6 tests fail
+
+## Robustness
+
+Many hours of testing sessions with [Valgrind](http://valgrind.org/) and [American Fuzzy Lop](http://lcamtuf.coredump.cx/afl/) gave us quite a good confidence the code base is in a good shape.
+
+## API
+
+The core of the MD4C's interface, as provided by [md4c.h](https://github.com/mity/md4c/blob/master/md4c/md4c.h) seems to have reached a useful shape.
+
+Although bigger fundamental changes of it are unlikely, we cannot (yet?) guarantee any forward compatibility of it, on binary level as well as on source level.
