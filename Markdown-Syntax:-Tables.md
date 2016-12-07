@@ -19,6 +19,7 @@ Column 1 | Column 2
 foo      | bar
 baz      | qux
 quux     | quuz
+```
 
 However for one-column table, at least one of those has to be used, otherwise
 it would be parsed as a Setext title followed by paragraph.
