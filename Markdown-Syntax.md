@@ -12,22 +12,23 @@ Therefore the below is just a condensed summary.
 * Italic:
 
   ```
-  Text enclosed in *single asterisks* or _single underscores_ is recognized as an emphasis,
-  and it usually gets rendered as an italic text.
+  Text enclosed in *single asterisks* or _single underscores_ is recognized
+  as an emphasis, and it usually gets rendered as an italic text.
   ```
 
 * Bold:
 
   ```
-  Similarly, text enclosed in **double asterisks** or __double underscores__ is recognized as 
-  a strong emphasis, and it usually gets rendered as a bold text.
+  Similarly, text enclosed in **double asterisks** or __double underscores__
+  is recognized as a strong emphasis, and it usually gets rendered as a bold
+  text.
   ```
 
 * Bold italic:
 
   ```
-  *Italic* and **bold text** can be combined into ***bold italic***, even __in quite a
-  _complicated_ ways__.
+  *Italic* and **bold text** can be combined into ***bold italic***, even 
+  __in quite a _complicated_ ways__.
   ```
 
 * Headings:
@@ -40,7 +41,7 @@ Therefore the below is just a condensed summary.
   ##### Header level 5
   ###### Header level 6
 
-  First two header level may alternatively be written using an underline"
+  First two header level may alternatively be written using an underline:
   
   Header level 1
   ==============
