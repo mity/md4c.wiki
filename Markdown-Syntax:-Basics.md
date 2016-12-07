@@ -126,3 +126,23 @@ Therefore the below is just a condensed summary.
   > * List item 2
   ```
 
+* Inline code (a.k.a code span):
+
+  ```
+  Run shell command `ls` to get contents of the current directory.
+  ```
+
+* Code block:
+
+  ```
+  Set of lines enclosed within a lines formed by three (or more) consecutive
+  backticks (```) or tildes (~~~) is recognized as a code block.
+
+  Alternatively, the code may just be indented by four or more spaces:
+
+      $ ./configure
+      $ make
+      $ make install
+  ```
+
+
