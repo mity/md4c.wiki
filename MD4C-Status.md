@@ -8,7 +8,7 @@ As of [CommonMark specification 0.27](http://spec.commonmark.org/0.27/):
 
 ## Robustness
 
-Many hours of testing sessions with [Valgrind](http://valgrind.org/) and [American Fuzzy Lop](http://lcamtuf.coredump.cx/afl/) gave us quite a good confidence the code base is in a good shape.
+Many hours of testing sessions with [Valgrind](http://valgrind.org/) and [American Fuzzy Lop](http://lcamtuf.coredump.cx/afl/) are giving us quite a strong confidence the code base is already in a good shape.
 
 ## API
 
