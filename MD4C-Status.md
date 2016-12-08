@@ -1,5 +1,3 @@
-(Last update: 2016-12-07)
-
 MD4C is very young, but rapidly developing project, reaching currently production-ready state.
 
 ## Compliance
