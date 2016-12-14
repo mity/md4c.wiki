@@ -15,4 +15,5 @@
 
 ## Other
 
-* BabelMark2: http://johnmacfarlane.net/babelmark2
+* BabelMark 2: http://johnmacfarlane.net/babelmark2
+* BabelMark 3: https://babelmark.github.io/
