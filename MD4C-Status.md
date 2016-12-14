@@ -4,7 +4,7 @@ MD4C is very young, but rapidly developing project, reaching currently productio
 
 As of [CommonMark specification 0.27](http://spec.commonmark.org/0.27/):
  * 621 tests pass
- * 1 test fail (see issue [#6](https://github.com/mity/md4c/issues/6))
+ * 1 test fails (see issue [#6](https://github.com/mity/md4c/issues/6))
 
 ## Robustness
 
