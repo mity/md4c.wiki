@@ -5,7 +5,7 @@ Therefore the below is just a condensed summary.
   ```
   This is first paragraph.
 
-  And this is second pargraph.
+  And this is second paragraph.
   ```
 * Italic:
 
