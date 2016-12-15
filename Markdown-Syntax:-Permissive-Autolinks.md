@@ -1,4 +1,4 @@
-## E-mail Addresses
+## E-mail Autolinks
 (Requires flag `MD_FLAG_PERMISSIVEEMAILAUTOLINKS`.)
 
 This is standard CommonMark e-mail autolink:
@@ -13,7 +13,10 @@ With the permissive autolinks enabled, this is sufficient:
 john.doe@gmail.com
 ```
 
-## Web Addresses
+**Note:** If the scheme `mailto:` precedes the e-mail address, then it classifies as an URL autolinkm not e-mail autolink.
+
+
+## URL Autolinks
 (Requires flag `MD_FLAG_PERMISSIVEURLAUTOLINKS`.)
 
 This is standard CommonMark URL autolink:
