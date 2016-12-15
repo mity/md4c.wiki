@@ -6,6 +6,7 @@
 * Embedding Parser
   * [[Prerequisites|Embedding Parser: Prerequisites]]
   * [[Encoding|Embedding Parser: Encoding]]
-  * [[Implementation|Embedding Parser: Implementation]]
+  * [[Calling MD4C|Embedding Parser: Calling MD4C]]
+  * [[Implementing Renderer|Embedding Parser: Implementing Renderer]]
 * [[Building MD4C]]
 * [[Links]]
