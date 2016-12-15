@@ -22,4 +22,4 @@ $ make
 
 This actually builds the `md2html`. This utility uses MD4C parser to read a Markdown document and converts it into HTML.
 
-Note the `md2html` is built with the MD4C's UTF-8 support enabled.
+Note the `md2html` is built with the [[MD4C's UTF-8 support|Embedding Parser: Encoding]] enabled.
