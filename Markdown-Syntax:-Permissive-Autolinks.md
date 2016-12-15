@@ -28,4 +28,4 @@ With the permissive autolinks enabled, this is sufficient:
 https://github.com/mity/md4c
 ```
 
-However note only certain commonly used schems like `http:`, `https:`, `mailto:` and few others can be used with the permissive autolinks.
+However note only certain commonly used schemes like `http:`, `https:`, `mailto:` and few others can be used with the permissive autolinks.
