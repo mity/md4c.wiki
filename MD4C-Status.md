@@ -2,9 +2,8 @@ MD4C is very young, but rapidly developing project, reaching currently productio
 
 ## Compliance
 
-As of [CommonMark specification 0.27](http://spec.commonmark.org/0.27/):
- * 621 tests pass
- * 1 test fails (see issue [#6](https://github.com/mity/md4c/issues/6))
+We pass whole test suite (622 tests) of [CommonMark specification 0.27](http://spec.commonmark.org/0.27/).
+
 
 ## Robustness
 
