@@ -13,7 +13,7 @@ With the permissive autolinks enabled, this is sufficient:
 john.doe@gmail.com
 ```
 
-**Note:** If the scheme `mailto:` precedes the e-mail address, then it classifies as an URL autolink, not e-mail autolink.
+**Note:** If the scheme `mailto:` precedes the e-mail address, then it is classified as an URL autolink, not e-mail autolink.
 
 
 ## URL Autolinks
