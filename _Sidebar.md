@@ -4,7 +4,7 @@
   * [[Permissive Autolinks|Markdown Syntax: Permissive Autolinks]]
   * [[Tables|Markdown Syntax: Tables]]
 * Embedding Parser
-  * [[Basics|Embedding Parser: Basics]]
+  * [[Prerequisites|Embedding Parser: Prerequisites]]
   * [[Encoding|Embedding Parser: Encoding]]
 * [[Building MD4C]]
 * [[Links]]
