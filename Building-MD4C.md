@@ -8,7 +8,8 @@ For example, on Linux:
 ```
 $ cd md4c
 $ mkdir build
-$ cmake -G ..
+$ cd build
+$ cmake ..
 $ make
 ```
 
