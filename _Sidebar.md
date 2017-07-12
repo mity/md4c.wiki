@@ -3,6 +3,7 @@
   * [[Basics|Markdown Syntax: Basics]]
   * [[Permissive Autolinks|Markdown Syntax: Permissive Autolinks]]
   * [[Tables|Markdown Syntax: Tables]]
+  * [[Strikethrough|Markdown Syntax: Strikethrough]]
 * Embedding Parser
   * [[Prerequisites|Embedding Parser: Prerequisites]]
   * [[Encoding|Embedding Parser: Encoding]]
