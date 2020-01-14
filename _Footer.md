@@ -1,2 +1,2 @@
- - [x] Marked item
+ - [ ] Marked item
  - [ ] Unmarked item
