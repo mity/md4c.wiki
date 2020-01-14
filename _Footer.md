@@ -1,2 +1,0 @@
- - [ ] Marked item
- - [ ] Unmarked item
