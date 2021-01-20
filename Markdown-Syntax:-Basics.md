@@ -143,6 +143,28 @@ Therefore the below is just a condensed summary.
       $ ./configure
       $ make
       $ make install
+
+  An [info string] can be provided after the opening code fence.
+  Although this spec doesn't mandate any particular treatment of
+  the info string, the first word is typically used to specify
+  the language of the code block. In HTML output, the language is
+  normally indicated by adding a class to the `code` element consisting
+  of `language-` followed by the language name.
+
+  example:
+
+  ~~~ruby
+  def foo(x)
+    return 3
+  end
+  ~~~
+
+  will turn into:
+
+  <pre><code class="language-ruby">def foo(x)
+    return 3
+  end
+  </code></pre>
   ```
 
 
