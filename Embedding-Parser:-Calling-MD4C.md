@@ -67,80 +67,68 @@ above code block (see below). The parameter referred to as `detail` will receive
 information about the relevant block or span (see below). The `text` callback will receive a pointer 
 to the beginning of the actual text content. 
 
-**Note well that any strings provided to the callbacks as their arguments or as members of any 
+**Warning:** Note that any strings provided to the callbacks as their arguments or as members of any 
 detail structure are generally not zero-terminated. Application has to take the respective size 
-information into account.**
+information into account.
 
 ## How and when the callbacks are called
 
 Callbacks `enter_block`, `leave_block`, `enter_span`, `leave_span` won't receive any render-able 
-textual content. Those callbacks are called to trigger the application that MD4C encountered a certain
-block or a span, so application can render the text it receive in the `text` callback with a desired 
-style. Only `text` callback receive the actual content that should be rendered.
+textual content. These callbacks tell the application that MD4C encountered a certain
+block or a span.
 
-So for an example, MD4C will call the `enter_span` when it encounter a bold text. When callback 
-identified the span MD4C just entered as a bold text by referring to the values MD4C pass in parameters, 
-application can do something like opening a `<b>` tag etc. Then when MD4C call the `text` callback, 
-application know the text it retrieved should be bold. When MD4C leaves that bold text, MD4C calls 
-the `leave_span` to signal the application that it left the bold text, so callback can do relevant 
-styling like closing the opened `<b>` tag etc.
+The actual text is propagated into the `text` callback and it's up to the application to know at 
+that moment (given what other callbacks have been called previously) whether the text should be
+rendered e.g. with a regular, bold or italic font.
 
-## Blocks and spans
+Application must be able to handle situations when blocks are nested in each other, and similarly
+when spans are nested in each other. For example the following input:
 
-MD4C arrange the markdown content in a tree like structure. Text content contained in a span. 
-A sequence of spans forms a block like paragraph or list item.
+``` Markdown
+ * foo **bar [link](http://example.com) baz**
+```
 
-Quoting from a comment in `md4c.h`:
+will lead to sequence of callback calls roughly sketched in the following pseudocode:
 
-> Span represents an in-line piece of a document which should be rendered with
-> the same font, color and other attributes. A sequence of spans forms a block
-> like paragraph or list item.
+``` Pseudocode
+enter_block(MD_BLOCK_DOC)
+enter_block(MD_BLOCK_UL)
+enter_block(MD_BLOCK_LI)
+text("foo ")
+enter_span(MD_SPAN_STRONG)
+text("bar ")
+enter_span(MD_SPAN_A)  // target URL provided as an attribute of the detailed structure
+text("link")
+leave_span(MD_SPAN_A)
+text(" baz")
+leave_span(MD_SPAN_STRONG)
+leave_block(MD_BLOCK_LI)
+leave_block(MD_BLOCK_UL)
+leave_block(MD_BLOCK_DOC)
+```
 
-But note that normal text, i.e completely normal text without any styles like text in paragraphs 
-aren't wrapped in a span. As a result, MD4C call the `text` callback to give caller the "normal" 
-text without calling `enter_span` for them.
+## Detail Structure
 
-MD4C tell the client application the type of block/span it just entered or left via `type` parameter.
+Some block and span types may provide additional information in a detailed, type-specific,
+structure, which propagates to the respective block or span callback.
 
-For the sake of understanding, here are some examples for block types defined in `md4c.h`,
+For example for title (`MD_BLOCK_H`), a pointer to the structure `MD_BLOCK_H_DETAIL` is 
+passed to `enter_block` and corresponding `leave_block` callback, and it provides information
+about level of the title (between 1 and 6, corresponding to the HTML tags `<H1>` ... `<H6>`).
 
-+ `MD_BLOCK_DOC` (Document body)
-+ `MD_BLOCK_QUOTE` (Quotes)
-+ `MD_BLOCK_UL` (Unordered list)
+Similar structures for links or images provide their attribute like URLs or alt text.
 
-Here are the span types,
+## Typical Implementation
 
-+ `MD_SPAN_EM` for the `<em>` type (emphasize)
-+ `MD_SPAN_STRONG` for bold (`<strong>`)
-+ `MD_SPAN_IMG`
+Typical implementations need to maintain a stack describing how the blocks are nested in each
+other, so that the application e.g. knows how deeply it needs to indent a text when it's in
+a list nested in a parent list, which itself may be nested in block quotation.
 
-Note that the provided examples above are not complete. They are presented hoping the reader can get 
-the idea of blocks and spans. Please see the `md4c.h` header for more info.
+`enter_block` then needs to push an application-defined structure on the stack, `leave_block`
+then pops it out from the stack.
 
-## Detail
-
-There is a block type for headings defined as `MD_BLOCK_H` which will be passed to the 
-callbacks when MD4C is entering or leaving a "heading" block. But how the caller is supposed 
-to know which type of heading it is? Is it a `# Big heading` or a `### Not so big` heading? To
-provide a solution to this problem MD4C pass a void pointer to the rendering callbacks as the second 
-parameter (referred as `detail` in the above code block). This pointer points to a struct containing 
-additional information about the block or span. `md4c.h` includes several definitions of "detail" 
-structs. 
-
-Several examples are:
-
-+ `MD_BLOCK_UL_DETAIL`
-+ `MD_BLOCK_H_DETAIL`
-+ `MD_SPAN_A_DETAIL`
-+ `MD_SPAN_IMG_DETAIL`
-
-Here's the definition of `MD_BLOCK_H_DETAIL`:
-
-    typedef struct MD_BLOCK_H_DETAIL {
-        unsigned level; // Header level (1 - 6)
-    } MD_BLOCK_H_DETAIL;
-
-Examples aren't complete. Please refer to `md4c.h` to see all structs and the way they are defined.
-
-Because there are many types of "detail" structs and they are defined differently, application should 
-determine to which struct it should cast the void pointer by considering the block/span type.
+Usually application does not need to implement similar stack for spans. Instead it may maintain
+a set of internal counters (e.g. a bold font counter). The counter is incremented/decremented
+whenever relevant span callback is called (e.g. for the bold counter whenever
+`enter_span/leave_span(MD_SPAN_STRONG)` is called. Then, when `text` callback is called, the
+application chooses to use a regular font when the counter is zero, or bold one when non-zero.
