@@ -15,9 +15,10 @@ Here's the function prototype:
 
 + `text` - Pointer to the beginning of the markdown text to parse.
 + `size` - Size of the string `text`.
++ `parser` - Pointer to a MD_PARSER struct which contains information about callback functions.
 + `userdata` - MD4C does not use this parameter. It simply pass this to the callbacks as it is. 
 Application can use this to transfer data to the callbacks. Set to `NULL` if you don't want this.
-+ `parser` - Pointer to a MD_PARSER struct which contains information about callback functions.
+
 
 Note: `MD_CHAR` will take either `WCHAR`(if defined macro `MD4C_USE_UTF16` and 
 platform is windows) or `char` data type. `MD_SIZE` is a typedef to `unsigned`.
