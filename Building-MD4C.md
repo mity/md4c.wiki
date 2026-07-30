@@ -20,7 +20,7 @@ Note the build enables [[MD4C's UTF-8 support|Embedding Parser: Encoding]].
 
 ## Shared vs. Static Library
 
-By default, builds on systems other then Windows, build MD4C as a shared library. That's because this is what most Linux package maintainers likely expect.
+By default, builds on systems other than Windows, build MD4C as a shared library. That's because this is what most Linux package maintainers likely expect.
 
 In contrast, on Windows, static library is built by default. The reason is that on Windows, there is nothing similar to `/usr/lib` on Unix-like systems.
 
